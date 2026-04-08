@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="device-grid device-shell">
+    <article class="panel-card device-hero wide">
+        <div class="panel-head">
+            <h3>System Snapshot</h3>
+            <p>Serial link health, capture profile, and runtime details in one glance.</p>
+        </div>
+        <div class="device-hero-grid">
+            <div class="device-hero-copy">
+                <div class="status-pill-row">
+                    <span class="status-pill offline" id="device_serial_badge">Disconnected</span>
+                    <span class="subtle-inline" id="device_runtime_note">Waiting for runtime details.</span>
+                </div>
+                <div class="device-highlight-grid">
+                    <article class="device-highlight-card">
+                        <span class="label">Port</span>
+                        <strong id="device_port_value">-</strong>
+                    </article>
+                    <article class="device-highlight-card">
+                        <span class="label">Baud</span>
+                        <strong id="device_baud_value">-</strong>
+                    </article>
+                    <article class="device-highlight-card">
+                        <span class="label">Profile</span>
+                        <strong id="device_profile_value">-</strong>
+                    </article>
+                    <article class="device-highlight-card">
+                        <span class="label">Count Status</span>
+                        <strong id="device_count_status_value">-</strong>
+                    </article>
+                </div>
+            </div>
+            <div class="device-summary-card">
+                <span class="eyebrow">Capture Health</span>
+                <div class="device-summary-rows">
+                    <div><span>Frame Bytes</span><strong id="device_frame_bytes_value">-</strong></div>
+                    <div><span>Database Size</span><strong id="database_size">-</strong></div>
+                    <div><span>Last Error</span><strong id="device_last_error">-</strong></div>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <article class="panel-card">
+        <div class="panel-head">
+            <h3>Software Stack</h3>
+            <p>Versions used by the fish monitor service.</p>
+        </div>
+        <div class="info-list">
+            <div class="info-row"><span>Platform</span><strong id="device_platform">-</strong></div>
+            <div class="info-row"><span>Python</span><strong id="python_version">-</strong></div>
+            <div class="info-row"><span>OpenCV</span><strong id="opencv_version">-</strong></div>
+            <div class="info-row"><span>NumPy</span><strong id="numpy_version">-</strong></div>
+        </div>
+    </article>
+
+    <article class="panel-card">
+        <div class="panel-head">
+            <h3>Storage And Paths</h3>
+            <p>Database location, app working directory, and local runtime state.</p>
+        </div>
+        <div class="info-list">
+            <div class="info-row info-row-stack">
+                <span>Database File</span>
+                <strong class="mono-break" id="database_file">-</strong>
+            </div>
+            <div class="info-row info-row-stack">
+                <span>Working Directory</span>
+                <strong class="mono-break" id="device_cwd">-</strong>
+            </div>
+        </div>
+    </article>
+
+    <article class="panel-card wide">
+        <div class="panel-head">
+            <h3>Detected Serial Ports</h3>
+            <p>Available serial devices that this app can see right now.</p>
+        </div>
+        <div id="device_ports_empty" class="empty-table-state hidden">
+            No serial ports detected right now.
+        </div>
+        <div class="table-wrap" id="device_ports_table_wrap">
+            <table class="history-table device-table">
+                <thead>
+                    <tr>
+                        <th>Device</th>
+                        <th>Description</th>
+                        <th>HWID</th>
+                    </tr>
+                </thead>
+                <tbody id="device_ports_rows"></tbody>
+            </table>
+        </div>
+    </article>
+</section>
+{% endblock %}

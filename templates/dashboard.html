@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="summary-grid">
+    <article class="metric-card">
+        <span class="label">Today Total</span>
+        <strong id="today_total">0</strong>
+    </article>
+    <article class="metric-card">
+        <span class="label">All Time</span>
+        <strong id="all_time_total">0</strong>
+    </article>
+    <article class="metric-card">
+        <span class="label">RX FPS</span>
+        <strong id="rx_fps">0.0</strong>
+    </article>
+    <article class="metric-card">
+        <span class="label">View FPS</span>
+        <strong id="view_fps">0.0</strong>
+    </article>
+</section>
+
+<section class="camera-layout">
+    <div class="side-stack">
+        <article class="feature-card accent">
+            <span class="label">Count</span>
+            <strong id="fish_total_count">0</strong>
+            <small id="count_status">Idle</small>
+        </article>
+        <article class="feature-card">
+            <span class="label">Started</span>
+            <strong id="count_started_at">-</strong>
+            <small>Current session</small>
+        </article>
+        <article class="feature-card">
+            <span class="label">Last Count</span>
+            <strong id="last_count_at">-</strong>
+            <small>Most recent fish</small>
+        </article>
+    </div>
+
+    <div class="camera-card">
+        <div class="camera-toolbar">
+            <button id="connect_serial_btn" class="ghost">Connect</button>
+            <button id="disconnect_serial_btn" class="ghost danger">Disconnect</button>
+            <button id="toggle_detect_btn" class="ghost">Detection</button>
+            <button id="auto_calibrate_btn" class="ghost">Auto Calibrate</button>
+            <button id="snapshot_btn" class="ghost">Snapshot</button>
+            <button id="cam_led_toggle_btn" class="ghost">Cam LED Toggle</button>
+        </div>
+        <div class="camera-frame">
+            <img id="video" src="{{ url_for('video_feed') }}" alt="Fish camera feed">
+        </div>
+        <div class="camera-actions">
+            <button id="start_count_btn" class="primary">Start Count</button>
+            <button id="stop_count_btn" class="ghost warn">Stop Count</button>
+            <button id="resume_count_btn" class="ghost">Resume Count</button>
+            <button id="save_count_btn" class="ghost">Save Count</button>
+            <button id="reset_fish_count_btn" class="ghost danger">Reset Count</button>
+        </div>
+        <div class="pill-row">
+            <span class="pill" id="resolution_pill">QQVGA</span>
+            <span class="pill" id="quality_pill">Q20</span>
+            <span class="pill" id="fish_model_pill">Generic Fish</span>
+            <span class="pill" id="frame_bytes_pill">0 bytes</span>
+            <span class="pill" id="brightness_pill">0.0 avg light</span>
+        </div>
+    </div>
+
+    <div class="side-stack">
+        <article class="feature-card accent-alt">
+            <span class="label">Live Fish</span>
+            <strong id="fish_live_objects">0</strong>
+            <small>Tracked right now</small>
+        </article>
+        <article class="feature-card">
+            <span class="label">Size Counter</span>
+            <div class="size-counter-grid">
+                <div><span>Small</span><strong id="fish_small_count">0</strong></div>
+                <div><span>Medium</span><strong id="fish_medium_count">0</strong></div>
+                <div><span>Large</span><strong id="fish_large_count">0</strong></div>
+            </div>
+            <small id="fish_size_counter_note">Size labels need calibration.</small>
+        </article>
+        <article class="feature-card">
+            <span class="label">Preview</span>
+            <strong id="preview_summary">Preview Boost OFF</strong>
+            <small id="camera_mode_summary">Paused OFF</small>
+        </article>
+    </div>
+</section>
+
+<section class="detail-grid">
+    <article class="panel-card">
+        <div class="panel-head">
+            <h3>Quick Modes</h3>
+            <p>Fast buttons sized to fit 96x96, QQVGA, and QVGA cleanly.</p>
+        </div>
+        <div class="action-grid three">
+            <button class="mode-btn" data-resolution="96x96">96x96</button>
+            <button class="mode-btn" data-resolution="QQVGA">QQVGA</button>
+            <button class="mode-btn" data-resolution="QVGA">QVGA</button>
+            <button class="mode-btn" data-quality="Q40">Q40</button>
+            <button class="mode-btn" data-quality="Q20">Q20</button>
+            <button class="mode-btn" data-quality="Q10">Q10</button>
+        </div>
+    </article>
+    <article class="panel-card">
+        <div class="panel-head">
+            <h3>Connection</h3>
+            <p>Serial details and a quick path to the settings page.</p>
+        </div>
+        <div class="mini-stats">
+            <div><span>Port</span><strong id="port_readout">COM6</strong></div>
+            <div><span>Baud</span><strong id="baud_readout">2000000</strong></div>
+            <div><span>Dropped</span><strong id="dropped_frames">0</strong></div>
+            <div><span>Errors</span><strong id="last_error">-</strong></div>
+        </div>
+        <a class="text-link" href="{{ url_for('settings_page') }}">Open full settings</a>
+    </article>
+</section>
+{% endblock %}

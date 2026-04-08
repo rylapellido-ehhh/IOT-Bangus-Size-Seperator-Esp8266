@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="pos-shell">
+    <article class="panel-card pos-hero">
+        <div class="panel-head">
+            <h3>Servo Calibration</h3>
+            <p>Set positions and timing for each servo based on fish size detection.</p>
+        </div>
+        <div class="pos-hero-grid">
+            <div class="pos-hero-card">
+                <span class="label">Servo 1 (Small)</span>
+                <strong id="servo1_status">Configured</strong>
+                <small>Open/Close sequence</small>
+            </div>
+            <div class="pos-hero-card">
+                <span class="label">Servo 2 (Medium)</span>
+                <strong id="servo2_status">Configured</strong>
+                <small>Open/Close sequence</small>
+            </div>
+            <div class="pos-hero-card">
+                <span class="label">Servo 3 (Large)</span>
+                <strong id="servo3_status">Configured</strong>
+                <small>Open/Close sequence</small>
+            </div>
+        </div>
+    </article>
+
+    <article class="panel-card pos-form-card" id="arduino_save_panel">
+        <div class="panel-head">
+            <h3>Arduino Connection</h3>
+            <p>Connect Arduino UNO for Servo and LED control.</p>
+        </div>
+        <div class="pos-form">
+            <div class="status-pill-row" style="margin-bottom: 1rem;">
+                <span class="status-pill offline" id="arduino_status_badge">Disconnected</span>
+            </div>
+            <label><span>Arduino Port</span><input id="arduino_port_input" type="text" placeholder="COM7" /></label>
+            <label><span>Baud Rate</span><input id="arduino_baud_input" type="number" placeholder="9600" /></label>
+            <label class="checkbox-label"><input id="arduino_auto_connect_toggle" type="checkbox" /> Auto Connect on Startup</label>
+            <div class="pos-buttons" style="margin-top: 1rem;">
+                <button class="primary" id="arduino_save_btn">Save Settings</button>
+            </div>
+            <div class="pos-buttons">
+                <button class="ghost" id="arduino_connect_btn">Connect Now</button>
+                <button class="ghost danger" id="arduino_disconnect_btn">Disconnect</button>
+            </div>
+        </div>
+    </article>
+
+    <article class="panel-card pos-form-card">
+        <div class="panel-head"><h3>Servo Configuration</h3><p>Configure open/close angles and timing for each servo.</p></div>
+        <div class="pos-form">
+            <h4>Servo 1 (Small Fish)</h4>
+            <label><span>Open angle (0-180)</span><input id="servo1_open_angle" type="number" min="0" max="180" value="10" /></label>
+            <label><span>Close angle (0-180)</span><input id="servo1_close_angle" type="number" min="0" max="180" value="90" /></label>
+            <label><span>Open ms (0-2000)</span><input id="servo1_open_ms" type="number" min="0" max="2000" value="500" /></label>
+            <label><span>Close ms (0-2000)</span><input id="servo1_close_ms" type="number" min="0" max="2000" value="500" /></label>
+
+            <h4>Servo 2 (Medium Fish)</h4>
+            <label><span>Open angle (0-180)</span><input id="servo2_open_angle" type="number" min="0" max="180" value="90" /></label>
+            <label><span>Close angle (0-180)</span><input id="servo2_close_angle" type="number" min="0" max="180" value="90" /></label>
+            <label><span>Open ms (0-2000)</span><input id="servo2_open_ms" type="number" min="0" max="2000" value="500" /></label>
+            <label><span>Close ms (0-2000)</span><input id="servo2_close_ms" type="number" min="0" max="2000" value="500" /></label>
+
+            <h4>Servo 3 (Large Fish)</h4>
+            <label><span>Open angle (0-180)</span><input id="servo3_open_angle" type="number" min="0" max="180" value="170" /></label>
+            <label><span>Close angle (0-180)</span><input id="servo3_close_angle" type="number" min="0" max="180" value="90" /></label>
+            <label><span>Open ms (0-2000)</span><input id="servo3_open_ms" type="number" min="0" max="2000" value="500" /></label>
+            <label><span>Close ms (0-2000)</span><input id="servo3_close_ms" type="number" min="0" max="2000" value="500" /></label>
+
+            <label class="checkbox-label"><input id="servo_auto_move_detect" type="checkbox" /> Auto move servo on detection</label>
+            <p class="muted">When enabled, each counted fish triggers the corresponding servo open/close sequence.</p>
+            <div class="pos-buttons">
+                <button class="primary" id="servo_save_btn">Save Settings</button>
+                <button class="secondary" id="servo_restore_btn">Restore Defaults</button>
+            </div>
+            <div class="pos-buttons">
+                <button class="ghost" id="servo_test_servo1">Test Servo 1</button>
+                <button class="ghost" id="servo_test_servo2">Test Servo 2</button>
+                <button class="ghost" id="servo_test_servo3">Test Servo 3</button>
+            </div>
+            <div class="pos-buttons">
+                <button class="ghost danger" id="servo_test_center">Move Center</button>
+            </div>
+            <div class="pos-buttons">
+                <button class="ghost" id="servo_led_toggle">Toggle LED</button>
+            </div>
+            <div><small>Arduino UNO should be connected via USB serial.</small></div>
+        </div>
+    </article>
+</section>
+{% endblock %}

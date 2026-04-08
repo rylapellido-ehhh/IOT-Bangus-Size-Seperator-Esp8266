@@ -1,0 +1,314 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="settings-grid settings-shell">
+    <article class="panel-card settings-hero wide" id="connection_save_panel">
+        <div class="panel-head">
+            <h3>Connection Profile</h3>
+            <p>Save the serial target once, apply it instantly, and optionally restore it on the next launch.</p>
+        </div>
+        <div class="settings-hero-grid">
+            <div class="connection-story">
+                <div class="status-pill-row">
+                    <span class="status-pill offline" id="settings_connection_badge">Disconnected</span>
+                    <span class="subtle-inline" id="settings_connection_note">Waiting for saved serial settings.</span>
+                </div>
+                <div class="settings-meta-grid">
+                    <article class="settings-meta-card">
+                        <span class="label">Saved Port</span>
+                        <strong id="saved_port_badge">COM6</strong>
+                    </article>
+                    <article class="settings-meta-card">
+                        <span class="label">Saved Baud</span>
+                        <strong id="saved_baud_badge">2000000</strong>
+                    </article>
+                    <article class="settings-meta-card">
+                        <span class="label">Startup</span>
+                        <strong id="auto_connect_state_label">Manual connect</strong>
+                    </article>
+                </div>
+            </div>
+
+            <div class="settings-hero-controls">
+                <div class="form-grid two">
+                    <label>
+                        <span>Port</span>
+                        <input id="port_input" type="text" value="COM6" placeholder="COM6">
+                    </label>
+                    <label>
+                        <span>Baud</span>
+                        <input id="baud_input" type="number" value="2000000" min="1" step="1">
+                    </label>
+                </div>
+
+                <label class="toggle-card" for="auto_connect_toggle">
+                    <input id="auto_connect_toggle" type="checkbox">
+                    <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+                    <span class="toggle-copy">
+                        <strong>Auto-connect on launch</strong>
+                        <small>When enabled, saved connection settings are restored automatically when the app starts.</small>
+                    </span>
+                </label>
+
+                <div class="action-grid connection-actions">
+                    <button id="save_connection_btn" class="primary save-button">Save Settings</button>
+                    <button id="connect_serial_btn" class="ghost">Connect Now</button>
+                    <button id="disconnect_serial_btn" class="ghost danger">Disconnect</button>
+                    <button id="auto_calibrate_btn" class="ghost">Auto Calibrate</button>
+                </div>
+            </div>
+        </div>
+    </article>
+</section>
+
+<section class="settings-overview-grid">
+    <article class="settings-stat-card">
+        <span class="label">Serial State</span>
+        <strong id="settings_serial_state_card">Disconnected</strong>
+        <small id="settings_serial_detail">COM6 at 2000000 baud</small>
+    </article>
+    <article class="settings-stat-card">
+        <span class="label">Camera Profile</span>
+        <strong id="settings_profile_card">QQVGA / Q20</strong>
+        <small id="settings_sharpness_detail">Sharp</small>
+    </article>
+    <article class="settings-stat-card">
+        <span class="label">Automation</span>
+        <strong id="settings_automation_card">Manual</strong>
+        <small id="settings_automation_detail">Auto light off</small>
+    </article>
+    <article class="settings-stat-card">
+        <span class="label">Saved Presets</span>
+        <strong id="settings_preset_total">0</strong>
+        <small>SQLite stored profiles</small>
+    </article>
+</section>
+
+<section class="settings-grid settings-shell">
+    <div class="settings-card-stack">
+        <article class="panel-card">
+            <div class="panel-head">
+                <h3>Resolution And Quality</h3>
+                <p>Quick mode buttons with clearer active states for the live camera profile.</p>
+            </div>
+            <div class="panel-chip-row">
+                <span class="pill" id="settings_resolution_pill">QQVGA</span>
+                <span class="pill" id="settings_quality_pill">Q20</span>
+                <span class="pill" id="settings_sharpness_pill">Sharp</span>
+            </div>
+            <div class="action-grid three">
+                <button class="mode-btn" data-resolution="96x96">96x96</button>
+                <button class="mode-btn" data-resolution="QQVGA">QQVGA</button>
+                <button class="mode-btn" data-resolution="QVGA">QVGA</button>
+                <button class="mode-btn" data-quality="Q40">Q40</button>
+                <button class="mode-btn" data-quality="Q20">Q20</button>
+                <button class="mode-btn" data-quality="Q10">Q10</button>
+                <button class="mode-btn" data-sharpness="Soft">Soft</button>
+                <button class="mode-btn" data-sharpness="Sharp">Sharp</button>
+            </div>
+        </article>
+
+        <article class="panel-card">
+            <div class="panel-head">
+                <h3>Detection</h3>
+                <p>Main page counting uses these thresholds, fish model, and helper toggles.</p>
+            </div>
+            <div class="panel-chip-row">
+                <span class="pill" id="settings_detect_pill">Detection Off</span>
+                <span class="pill" id="settings_auto_light_pill">Auto light Off</span>
+                <span class="pill" id="settings_preview_pill">Preview boost Off</span>
+                <span class="pill" id="settings_fish_model_pill">Generic Fish</span>
+            </div>
+            <div class="action-grid">
+                <button id="toggle_detect_btn" class="ghost">Detection</button>
+                <button id="toggle_preview_btn" class="ghost">Preview Boost</button>
+                <button id="toggle_auto_light_btn" class="ghost">Auto Lighting</button>
+            </div>
+            <div class="slider-stack">
+                <label>
+                    <span>Fish Model</span>
+                    <select id="fish_model_select">
+                        <option value="generic">Generic Fish</option>
+                        <option value="my_model_fish">My Fish Model</option>
+                        <option value="test_anything">Test Anything</option>
+                    </select>
+                </label>
+                <p class="helper-note" id="fish_model_note">
+                    Choose the fish model saved with this runtime profile, presets, and session history.
+                </p>
+                <label class="slider-field">
+                    <span class="field-head"><span>Min Area</span><strong class="value-chip" data-value-for="fish_min_area_slider">180</strong></span>
+                    <input id="fish_min_area_slider" data-fish-setting="fish_min_area" type="range" min="50" max="3000" step="10">
+                </label>
+                <label class="slider-field">
+                    <span class="field-head"><span>Threshold</span><strong class="value-chip" data-value-for="fish_threshold_slider">28</strong></span>
+                    <input id="fish_threshold_slider" data-fish-setting="fish_threshold" type="range" min="5" max="100" step="1">
+                </label>
+                <label class="slider-field">
+                    <span class="field-head"><span>Line Y</span><strong class="value-chip" data-value-for="fish_line_y_frac_slider">0.55</strong></span>
+                    <input id="fish_line_y_frac_slider" data-fish-setting="fish_line_y_frac" type="range" min="0.10" max="0.90" step="0.01">
+                </label>
+            </div>
+        </article>
+    </div>
+
+    <div class="settings-card-stack">
+        <article class="panel-card">
+            <div class="panel-head">
+                <h3>Image Tuning</h3>
+                <p>Live sensor controls with visible values so adjustments are easier to dial in.</p>
+            </div>
+            <div class="slider-stack">
+                <label class="slider-field">
+                    <span class="field-head"><span>Brightness</span><strong class="value-chip" data-value-for="brightness_slider">1</strong></span>
+                    <input id="brightness_slider" data-setting="brightness" type="range" min="-2" max="2" step="1">
+                </label>
+                <label class="slider-field">
+                    <span class="field-head"><span>Contrast</span><strong class="value-chip" data-value-for="contrast_slider">1</strong></span>
+                    <input id="contrast_slider" data-setting="contrast" type="range" min="-2" max="2" step="1">
+                </label>
+                <label class="slider-field">
+                    <span class="field-head"><span>Saturation</span><strong class="value-chip" data-value-for="saturation_slider">0</strong></span>
+                    <input id="saturation_slider" data-setting="saturation" type="range" min="-2" max="2" step="1">
+                </label>
+                <label class="slider-field">
+                    <span class="field-head"><span>Denoise</span><strong class="value-chip" data-value-for="denoise_slider">0</strong></span>
+                    <input id="denoise_slider" data-setting="denoise" type="range" min="0" max="2" step="1">
+                </label>
+                <label class="slider-field">
+                    <span class="field-head"><span>Target Brightness</span><strong class="value-chip" data-value-for="target_brightness_slider">118</strong></span>
+                    <input id="target_brightness_slider" type="range" min="70" max="180" step="1">
+                </label>
+                <label>
+                    <span>View Scale</span>
+                    <select id="view_scale_select">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                    </select>
+                </label>
+            </div>
+        </article>
+    </div>
+
+    <article class="panel-card wide fish-size-calibration-card" id="fish_size_calibration_panel">
+        <div class="panel-head">
+            <h3>Fish Size Calibration</h3>
+            <p>For conveyor belts, place a ruler flat on the same belt lane as the fish, refresh a sharp frame, then click nose-to-tail points on example Small, Medium, and Large fish.</p>
+        </div>
+        <div class="panel-chip-row">
+            <span class="pill" id="fish_size_calibration_pill">Calibration off</span>
+            <span class="pill" id="fish_size_small_pill">Small <= 3.0 cm</span>
+            <span class="pill" id="fish_size_medium_pill">Medium <= 6.0 cm</span>
+            <span class="pill" id="fish_size_large_pill">Large > 6.0 cm</span>
+            <span class="pill" id="fish_size_large_sample_pill">Large sample not set</span>
+        </div>
+        <div class="fish-calibration-layout">
+            <div class="fish-calibration-preview">
+                <div class="fish-calibration-preview-head">
+                    <div class="fish-calibration-preview-copy">
+                        <span class="label">Camera Preview</span>
+                        <strong id="fish_size_measure_status">Refresh a frame, choose a mode, then click two points.</strong>
+                    </div>
+                    <div class="fish-calibration-preview-actions">
+                        <button id="refresh_fish_size_preview_btn" class="ghost" type="button">Refresh Frame</button>
+                        <button id="clear_fish_size_points_btn" class="ghost" type="button">Clear Points</button>
+                    </div>
+                </div>
+                <div class="fish-preview-frame" id="fish_size_preview_frame">
+                    <img id="fish_size_preview_img" alt="Camera preview for fish size calibration">
+                    <div class="fish-preview-empty" id="fish_size_preview_empty">
+                        Connect the camera and refresh the frame to start ruler and fish size measurements.
+                    </div>
+                    <svg class="fish-preview-overlay" id="fish_size_preview_overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                        <line id="fish_preview_line" x1="0" y1="0" x2="0" y2="0"></line>
+                        <circle id="fish_preview_point_a" cx="0" cy="0" r="1.8"></circle>
+                        <circle id="fish_preview_point_b" cx="0" cy="0" r="1.8"></circle>
+                    </svg>
+                </div>
+                <div class="measure-mode-grid">
+                    <button class="ghost measure-btn" data-measure-target="ruler" type="button">Measure Ruler</button>
+                    <button class="ghost measure-btn" data-measure-target="small" type="button">Measure Small</button>
+                    <button class="ghost measure-btn" data-measure-target="medium" type="button">Measure Medium</button>
+                    <button class="ghost measure-btn" data-measure-target="large" type="button">Measure Large</button>
+                </div>
+                <p class="helper-note" id="fish_size_measure_note">
+                    Use a sharp still frame. Keep the ruler and fish on the same conveyor lane and camera height for the best calibration.
+                </p>
+            </div>
+
+            <div class="fish-calibration-fields">
+                <div class="form-grid two size-calibration-grid">
+                    <label>
+                        <span>Ruler Length (cm)</span>
+                        <input id="fish_ruler_length_cm_input" type="number" min="0.1" step="0.1" placeholder="10.0">
+                    </label>
+                    <label>
+                        <span>Ruler Span In Frame (px)</span>
+                        <input id="fish_ruler_span_px_input" type="number" min="1" step="0.1" placeholder="82">
+                    </label>
+                    <label>
+                        <span>Small Fish Max (cm)</span>
+                        <input id="fish_small_max_cm_input" type="number" min="0.1" step="0.1" placeholder="3.0">
+                    </label>
+                    <label>
+                        <span>Medium Fish Max (cm)</span>
+                        <input id="fish_medium_max_cm_input" type="number" min="0.1" step="0.1" placeholder="6.0">
+                    </label>
+                    <label>
+                        <span>Large Fish Sample (cm)</span>
+                        <input id="fish_large_reference_cm_input" type="number" min="0" step="0.1" placeholder="8.0">
+                    </label>
+                </div>
+                <div class="fish-calibration-readouts">
+                    <article class="fish-calibration-readout">
+                        <span class="label">Last Span</span>
+                        <strong id="fish_size_last_pixels">0.0 px</strong>
+                    </article>
+                    <article class="fish-calibration-readout">
+                        <span class="label">Last Estimate</span>
+                        <strong id="fish_size_last_length">-</strong>
+                    </article>
+                </div>
+                <p class="helper-note" id="fish_size_note">
+                    Example: if 10 cm on a ruler placed on the belt covers 82 pixels in the current frame, enter 10 and 82. Re-save calibration after changing camera angle, height, zoom, or resolution.
+                </p>
+                <div class="action-grid calibration-actions">
+                    <button id="save_fish_size_btn" class="primary">Save Size Calibration</button>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <article class="panel-card wide">
+        <div class="panel-head">
+            <h3>Presets</h3>
+            <p>Store complete camera profiles in SQLite and switch between them quickly.</p>
+        </div>
+        <div class="form-grid three">
+            <label>
+                <span>Preset Name</span>
+                <input id="preset_name_input" type="text" placeholder="Tank Daylight">
+            </label>
+            <label>
+                <span>Saved Presets</span>
+                <select id="preset_list"></select>
+            </label>
+            <label>
+                <span>Grayscale</span>
+                <select id="grayscale_select">
+                    <option value="0">Off</option>
+                    <option value="1">On</option>
+                </select>
+            </label>
+        </div>
+        <div class="action-grid">
+            <button id="save_preset_btn" class="primary">Save Preset</button>
+            <button id="load_preset_btn" class="ghost">Load Preset</button>
+            <button id="delete_preset_btn" class="ghost danger">Delete Preset</button>
+            <button id="reset_fish_count_btn" class="ghost warn">Reset Count</button>
+        </div>
+    </article>
+</section>
+{% endblock %}

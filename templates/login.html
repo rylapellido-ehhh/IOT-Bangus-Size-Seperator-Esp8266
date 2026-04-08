@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block login_content %}
+<section class="login-card">
+    <div class="login-copy">
+        <span class="eyebrow">Secure Access</span>
+        <h2>{{ title }}</h2>
+        <p>{{ subtitle }}</p>
+    </div>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-stack">
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+    <form method="post" class="login-form">
+        <label>
+            <span>Username</span>
+            <input type="text" name="username" autocomplete="username" required>
+        </label>
+        <label>
+            <span>Password</span>
+            <input type="password" name="password" autocomplete="current-password" required>
+        </label>
+        <button type="submit" class="primary block">Login</button>
+    </form>
+</section>
+{% endblock %}

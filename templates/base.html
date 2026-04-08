@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body data-page="{{ page_name }}">
+{% if session.get('user_id') %}
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <div class="brand">
+                    <div class="brand-mark">FM</div>
+                    <div>
+                        <h1>Fish Monitor</h1>
+                        <p>Camera dashboard</p>
+                    </div>
+                </div>
+                <div class="sidebar-intro">
+                    <span class="eyebrow">Control Room</span>
+                    <p>Live camera control, fish counting, and device health in one compact workspace.</p>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a href="{{ url_for('dashboard') }}" class="{% if page_name == 'dashboard' %}active{% endif %}">
+                    <span class="nav-icon">MP</span>
+                    <span class="nav-copy">
+                        <strong>Main Page</strong>
+                        <small>Live stream and fish count</small>
+                    </span>
+                </a>
+                <a href="{{ url_for('settings_page') }}" class="{% if page_name == 'settings' %}active{% endif %}">
+                    <span class="nav-icon">ST</span>
+                    <span class="nav-copy">
+                        <strong>Settings</strong>
+                        <small>Camera profile and automation</small>
+                    </span>
+                </a>
+                <a href="{{ url_for('history_page') }}" class="{% if page_name == 'history' %}active{% endif %}">
+                    <span class="nav-icon">HS</span>
+                    <span class="nav-copy">
+                        <strong>Fish History</strong>
+                        <small>Saved sessions and totals</small>
+                    </span>
+                </a>
+                <a href="{{ url_for('pos_page') }}" class="{% if page_name == 'pos' %}active{% endif %}">
+                    <span class="nav-icon">PS</span>
+                    <span class="nav-copy">
+                        <strong>POS Page</strong>
+                        <small>Quick order and checkout display</small>
+                    </span>
+                </a>
+                <a href="{{ url_for('servo_page') }}" class="{% if page_name == 'servo' %}active{% endif %}">
+                    <span class="nav-icon">SV</span>
+                    <span class="nav-copy">
+                        <strong>Servo Control</strong>
+                        <small>ESP+UNO packing sorter</small>
+                    </span>
+                </a>
+                <a href="{{ url_for('device_info_page') }}" class="{% if page_name == 'device' %}active{% endif %}">
+                    <span class="nav-icon">DV</span>
+                    <span class="nav-copy">
+                        <strong>Device Info</strong>
+                        <small>Runtime, ports, and storage</small>
+                    </span>
+                </a>
+            </nav>
+            <section class="sidebar-status-card">
+                <div class="sidebar-status-head">
+                    <div>
+                        <span class="eyebrow">Live Link</span>
+                        <p>Current serial profile</p>
+                    </div>
+                    <span class="status-pill offline" id="sidebar_serial_badge">Offline</span>
+                </div>
+                <div class="sidebar-status-rows">
+                    <div><span>Port</span><strong id="sidebar_port_value">COM6</strong></div>
+                    <div><span>Baud</span><strong id="sidebar_baud_value">2000000</strong></div>
+                    <div><span>Profile</span><strong id="sidebar_profile_value">QQVGA / Q20</strong></div>
+                </div>
+            </section>
+            <div class="sidebar-footer">
+                <div class="user-card">
+                    <div class="user-pill">{{ session.get('username') }}</div>
+                    <small>Authenticated locally</small>
+                </div>
+                <form id="logout_form" action="{{ url_for('logout') }}" method="post">
+                    <button id="logout_btn" class="ghost danger block" type="submit">Logout</button>
+                </form>
+            </div>
+        </aside>
+        <main class="main-panel">
+            <header class="page-header">
+                <div>
+                    <h2>{{ title }}</h2>
+                    <p>{{ subtitle }}</p>
+                </div>
+                <div class="page-header-actions">
+                    <div class="top-status">
+                        <span class="status-dot" id="serial_status_dot"></span>
+                        <span id="serial_status_text">Checking serial...</span>
+                    </div>
+                    {% if page_name == 'dashboard' %}
+                        <div class="header-live-clock" aria-live="polite">
+                            <span class="header-live-clock__date" id="realtime_date">Sept. 1, 2026</span>
+                            <strong class="header-live-clock__time" id="realtime_time">12:00pm</strong>
+                        </div>
+                    {% endif %}
+                </div>
+            </header>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-stack">
+                        {% for category, message in messages %}
+                            <div class="flash {{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+            <div id="banner" class="banner hidden"></div>
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+    <div id="confirm_modal" class="confirm-modal hidden" aria-hidden="true">
+        <div class="confirm-modal__backdrop" data-modal-close="1"></div>
+        <div class="confirm-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="confirm_modal_title">
+            <div class="confirm-modal__copy">
+                <h3 id="confirm_modal_title">Are you sure?</h3>
+                <p id="confirm_modal_message">Please confirm this action.</p>
+            </div>
+            <div class="confirm-modal__actions">
+                <button id="confirm_modal_cancel" class="ghost" type="button">Cancel</button>
+                <button id="confirm_modal_confirm" class="ghost danger" type="button">Confirm</button>
+            </div>
+        </div>
+    </div>
+{% else %}
+    <main class="login-shell">
+        {% block login_content %}{% endblock %}
+    </main>
+{% endif %}
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

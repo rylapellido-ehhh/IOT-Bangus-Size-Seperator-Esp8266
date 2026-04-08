@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="pos-shell">
+    <article class="panel-card pos-hero">
+        <div class="panel-head">
+            <h3>POS (Point of Sale)</h3>
+            <p>Track sales and revenue.</p>
+        </div>
+        <div class="pos-hero-grid">
+            <div class="pos-hero-card">
+                <span class="label">Total Income</span>
+                <strong id="pos_total_income">₱0.00</strong>
+                <small>All POS sales combined</small>
+            </div>
+            <div class="pos-hero-card">
+                <span class="label">Today Income</span>
+                <strong id="pos_today_income">₱0.00</strong>
+                <small>Sales today</small>
+            </div>
+            <div class="pos-hero-card">
+                <span class="label">Monthly Income</span>
+                <strong id="pos_month_income">₱0.00</strong>
+                <small>Sales this month</small>
+            </div>
+            <div class="pos-hero-card">
+                <span class="label">Order count</span>
+                <strong id="pos_order_line_count">0</strong>
+                <small>Lines in current basket</small>
+            </div>
+        </div>
+    </article>
+
+    <section class="pos-grid">
+        <article class="panel-card pos-form-card">
+            <div class="panel-head">
+                <h3>Add Item</h3>
+                <p>Enter item, type, size, quantity, and unit price.</p>
+            </div>
+            <div class="pos-form">
+                <label>
+                    <span>Item</span>
+                    <input id="pos_item_input" type="text" placeholder="Fish" />
+                </label>
+                <label>
+                    <span>Payment mode</span>
+                    <select id="pos_payment_mode">
+                        <option value="cash">Cash</option>
+                        <option value="card">Card</option>
+                        <option value="gcash">Gcash</option>
+                        <option value="paymaya">PayMaya</option>
+                    </select>
+                </label>
+                <label>
+                    <span>Unit type</span>
+                    <select id="pos_unit_type">
+                        <option value="each">Each</option>
+                        <option value="kilo">Kilo (kg)</option>
+                        <option value="box">Box</option>
+                    </select>
+                </label>
+                <label>
+                    <span>Size</span>
+                    <select id="pos_size_select">
+                        <option value="">Default</option>
+                        <option value="Small">Small</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Large">Large</option>
+                    </select>
+                </label>
+                <label>
+                    <span>Qty</span>
+                    <input id="pos_qty_input" type="number" min="0.01" step="0.01" value="1" />
+                </label>
+                <label>
+                    <span>Price (₱)</span>
+                    <input id="pos_price_input" type="number" min="0" step="0.01" value="0.00" />
+                </label>
+                <div class="pos-buttons">
+                    <button class="primary" id="pos_add_button">Add</button>
+                    <button class="ghost" id="pos_add_fish_count_button">Add live fish</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="panel-card pos-orders-card">
+            <div class="panel-head">
+                <h3>Current Order</h3>
+                <p>Order lines and totals.</p>
+            </div>
+            <ul id="pos_order_list"></ul>
+            <div class="pos-totals">
+                <div><strong>Items:</strong> <span id="pos_order_items_count">0</span></div>
+                <div><strong>Total:</strong> ₱<span id="pos_total_amount">0.00</span></div>
+            </div>
+            <div class="pos-actions">
+                <button class="ghost" id="pos_clear_button">Clear</button>
+                <button class="primary" id="pos_checkout_button">Checkout</button>
+            </div>
+        </article>
+
+        <article class="panel-card pos-history-card wide">
+            <div class="panel-head">
+                <h3>POS History</h3>
+                <p>Previous checkout orders saved with UUID and payment mode.</p>
+            </div>
+            <div class="pos-search-wrap">
+                <input id="pos_search_input" type="search" placeholder="Search history..." />
+            </div>
+            <div class="table-wrap">
+                <table class="history-table pos-history-table">
+                    <thead>
+                        <tr>
+                            <th>UUID</th>
+                            <th>Date</th>
+                            <th>Mode</th>
+                            <th>Unit type</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pos_history_rows"></tbody>
+                </table>
+            </div>
+            <div class="history-footer">
+                <span id="pos_history_status">Ready</span>
+                <button id="pos_history_load_more_btn" class="ghost">Load More</button>
+            </div>
+            <div id="pos_history_sentinel" class="history-sentinel"></div>
+        </article>
+    </section>
+    <div id="pos_order_modal" class="confirm-modal hidden" aria-hidden="true">
+        <div class="confirm-modal__backdrop" data-modal-close="1"></div>
+        <div class="confirm-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="pos_order_modal_title">
+            <div class="confirm-modal__copy">
+                <h3 id="pos_order_modal_title">Order Details</h3>
+                <pre id="pos_order_modal_content" style="white-space: pre-wrap; font-size: 13px;"></pre>
+            </div>
+            <div class="confirm-modal__actions">
+                <button id="pos_order_modal_close" class="ghost" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

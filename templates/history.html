@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="history-layout history-stack">
+    <div class="history-overview-grid">
+        <article class="history-stat-card">
+            <span class="label">Rows</span>
+            <strong id="history_rows_total">0</strong>
+            <small>Saved sessions</small>
+        </article>
+        <article class="history-stat-card">
+            <span class="label">Today</span>
+            <strong id="today_total_history">0</strong>
+            <small>Fish counted today</small>
+        </article>
+        <article class="history-stat-card">
+            <span class="label">All Time</span>
+            <strong id="all_time_history">0</strong>
+            <small>Recorded total</small>
+        </article>
+        <article class="history-stat-card">
+            <span class="label">Current Status</span>
+            <strong id="count_status_history">Idle</strong>
+            <small>Live counting state</small>
+        </article>
+    </div>
+
+    <article class="panel-card history-records-card wide">
+        <div class="panel-head">
+            <h3>Saved Sessions</h3>
+            <p>Browse recent fish count sessions and review their results.</p>
+        </div>
+        <div class="table-wrap">
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Started</th>
+                        <th>Status</th>
+                        <th>Model</th>
+                        <th>Count</th>
+                        <th>Small</th>
+                        <th>Medium</th>
+                        <th>Large</th>
+                        <th>Resolution</th>
+                        <th>Quality</th>
+                        <th>Duration</th>
+                        <th>Updated</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="history_rows"></tbody>
+            </table>
+        </div>
+        <div class="history-footer">
+            <span id="history_status">Loading history...</span>
+            <button id="history_load_more_btn" class="ghost">Load More</button>
+        </div>
+        <div id="history_sentinel" class="history-sentinel"></div>
+    </article>
+</section>
+{% endblock %}
